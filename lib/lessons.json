@@ -1,0 +1,1664 @@
+[
+  {
+    "category": "basics",
+    "slug": "semantic-html",
+    "title": "HTML 语义化与表单",
+    "keywords": [
+      "HTML5",
+      "标签",
+      "button",
+      "无障碍"
+    ],
+    "summary": "给页面选对标签，让键盘、读屏软件和浏览器都理解用户操作。",
+    "body": "导航到新地址用带 href 的 a，执行动作优先用 button。表单提交事件放在 form 上，点击按钮和输入框回车就能共用同一份逻辑。label 的 for 和 input 的 id 必须对应，点击标签也能聚焦输入框。",
+    "example": "<form action=\"/search\">\n  <label for=\"term\">知识点</label>\n  <input id=\"term\" name=\"q\" required>\n  <button type=\"submit\">搜索</button>\n</form>",
+    "question": "表单里再加一个清空历史按钮，如何避免误提交？",
+    "answer": "声明 type=\"button\" 并绑定清空逻辑。省略类型的普通表单按钮通常会提交表单。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/form"
+    ]
+  },
+  {
+    "category": "basics",
+    "slug": "box-model",
+    "title": "CSS 盒模型与尺寸计算",
+    "keywords": [
+      "CSS",
+      "margin",
+      "padding",
+      "border-box"
+    ],
+    "summary": "从内容、内边距、边框和外边距算出元素的占用空间。",
+    "body": "在 content-box 下，width 指内容宽度，两侧的 padding 与 border 另外计算。border-box 把它们包含在声明宽度内。外边距始终在边框之外，嵌套布局还要留意子项的最小内容宽度。",
+    "example": ".card {\n  box-sizing: border-box;\n  width: 240px;\n  padding: 16px;\n  border: 2px solid;\n}",
+    "question": "示例的内容区有多宽？",
+    "answer": "240 − 2 × (16 + 2) = 204px。若改成 content-box，边框外沿宽度就是 276px。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/CSS/box-sizing"
+    ]
+  },
+  {
+    "category": "basics",
+    "slug": "closures",
+    "title": "JavaScript 闭包与作用域",
+    "keywords": [
+      "JS",
+      "closure",
+      "函数",
+      "词法环境",
+      "闭包"
+    ],
+    "summary": "用独立计数器理解函数为什么能记住外层变量。",
+    "body": "创建函数时，它保留了对词法环境的引用。外层调用结束后，只要返回的函数仍然可达，就可以读写里面的变量。多次调用工厂会建立不同的环境。长期挂在页面上的监听器如果捕获大对象，也可能延长其生命周期。",
+    "example": "function counter() {\n  let n = 0\n  return () => ++n\n}\nconst a = counter(), b = counter()\nconsole.log(a(), a(), b())",
+    "question": "控制台会打印什么？",
+    "answer": "依次是 1、2、1。a 的两次调用共用 n，b 在另一次 counter 调用中创建。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Closures"
+    ]
+  },
+  {
+    "category": "basics",
+    "slug": "event-loop",
+    "title": "事件循环与微任务",
+    "keywords": [
+      "Event Loop",
+      "事件循环",
+      "宏任务",
+      "Promise",
+      "JS",
+      "异步"
+    ],
+    "summary": "判断同步代码、Promise 回调和定时器的执行顺序。",
+    "body": "浏览器执行完一个任务并清空调用栈后，会在微任务检查点持续取出微任务，包括刚排入的微任务。之后浏览器才可能更新画面或开始下一个任务。setTimeout 的延迟只是最短等待时间。",
+    "example": "console.log('A')\nsetTimeout(() => console.log('B'), 0)\nPromise.resolve().then(() => console.log('C'))\nconsole.log('D')",
+    "question": "输出顺序是什么？",
+    "answer": "A、D、C、B。把耗时工作拆成不停追加的微任务仍可能阻塞绘制，大计算可以分批让出主线程。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/HTML_DOM_API/Microtask_guide"
+    ]
+  },
+  {
+    "category": "basics",
+    "slug": "async",
+    "title": "Promise 与异步并发",
+    "keywords": [
+      "JavaScript",
+      "JS",
+      "async",
+      "await",
+      "请求并发"
+    ],
+    "summary": "根据失败时是否允许部分结果，选择合适的 Promise 组合方法。",
+    "body": "先启动相互独立的请求，再一起等待。Promise.all 在有一个输入拒绝时就拒绝，其他请求仍会继续。allSettled 等全部结束并记录每一项的状态。fetch 收到 HTTP 错误状态时仍可能成功兑现，需要自己检查 ok。",
+    "example": "async function read(url) {\n  const r = await fetch(url)\n  if (!r.ok) throw new Error(String(r.status))\n  return r.json()\n}\nconst data = await Promise.allSettled([\n  read('/news'), read('/topics')\n])",
+    "question": "若推荐接口失败也要展示正文，如何设计？",
+    "answer": "分别检查每项的 status，正文成功就展示，推荐区域单独显示重试入口。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Promise/allSettled"
+    ]
+  },
+  {
+    "category": "basics",
+    "slug": "typescript",
+    "title": "TypeScript 类型收窄与泛型",
+    "keywords": [
+      "TS",
+      "类型守卫",
+      "联合类型",
+      "泛型",
+      "interface"
+    ],
+    "summary": "用可辨识联合描述请求状态，避免读取尚未到达的数据。",
+    "body": "泛型保留返回值的具体类型。给每种状态加上独有的字面量标签，TypeScript 就能沿着控制流收窄类型。类型检查在编译阶段完成，服务端返回的 JSON 仍需在运行时校验。",
+    "example": "type Result<T> =\n  | { ok: true, value: T }\n  | { ok: false, message: string }\n\nfunction label(r: Result<number>) {\n  return r.ok ? r.value.toFixed(2) : r.message\n}",
+    "question": "为什么不用两个可选属性 value 和 message？",
+    "answer": "那样会容许两个字段同时缺失或同时出现，判别联合能让每个分支都具备明确的数据。",
+    "links": [
+      "https://www.typescriptlang.org/docs/handbook/2/narrowing.html"
+    ]
+  },
+  {
+    "category": "basics",
+    "slug": "temporal",
+    "title": "Temporal 与时区处理",
+    "keywords": [
+      "日期",
+      "Date",
+      "JavaScript",
+      "时区",
+      "日期时间"
+    ],
+    "summary": "区分日历日期、绝对时刻和带时区的时间，避免跨区显示错一天。",
+    "body": "生日用 PlainDate，日志时间用 Instant，异地会议可转为 ZonedDateTime。Safari 27.3 在 12 月加入 Temporal 支持，主流浏览器的新版本已覆盖。旧设备与内嵌 WebView 仍需检测能力，再决定是否加载兼容库。",
+    "example": "const t = Temporal.Instant.from('2026-12-15T17:00:00Z')\nconst local = t.toZonedDateTimeISO('Asia/Shanghai')\nconsole.log(local.toPlainDate().toString())",
+    "question": "示例在上海显示几号？",
+    "answer": "12 月 16 日。上海比 UTC 早 8 小时，此刻当地是凌晨 1 点。",
+    "links": [
+      "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/",
+      "https://javascriptweekly.com/issues/815",
+      "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Temporal"
+    ]
+  },
+  {
+    "category": "basics",
+    "slug": "dom",
+    "title": "DOM 事件委托与冒泡",
+    "keywords": [
+      "JavaScript",
+      "JS",
+      "捕获",
+      "事件传播",
+      "DOM"
+    ],
+    "summary": "在父列表上统一处理动态添加的按钮。",
+    "body": "捕获阶段从外向内，目标阶段到达源节点，可冒泡的事件再向上返回。target 指向事件来源，currentTarget 指向当前处理器绑定的元素。按钮内还有图标时，用 closest 回溯到目标按钮。",
+    "example": "const list = document.querySelector('ul')\nlist.addEventListener('click', event => {\n  const btn = event.target.closest('button[data-id]')\n  if (btn && list.contains(btn)) console.log(btn.dataset.id)\n})",
+    "question": "追加一行以后需要重新注册监听器吗？",
+    "answer": "不需要。只要父节点没被替换，点击事件能冒泡到它，已有处理器就能收到事件。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/EventTarget/addEventListener"
+    ]
+  },
+  {
+    "category": "frameworks",
+    "slug": "react-hooks",
+    "title": "React Hooks 与状态更新",
+    "keywords": [
+      "useState",
+      "useEffect",
+      "React",
+      "闭包",
+      "无限循环"
+    ],
+    "summary": "用一次点击累加两次，理解渲染快照和函数式更新。",
+    "body": "每次渲染得到自己的 state 快照。事件中多次传入相同的新值会覆盖前一次结果，而更新函数会按队列依次处理。Effect 用来与外部系统同步，能从 props 算出的数据直接在渲染中计算，避免 Effect 重复写回。",
+    "example": "const [n, setN] = useState(0)\nfunction addTwo() {\n  setN(v => v + 1)\n  setN(v => v + 1)\n}",
+    "question": "把两行都换成 setN(n + 1) 会怎样？",
+    "answer": "同一事件中的 n 来自同一轮渲染，两次都请求替换成相同的值，最终只增加 1。",
+    "links": [
+      "https://zh-hans.react.dev/learn/queueing-a-series-of-state-updates",
+      "https://juejin.cn/post/7715703804096659497"
+    ]
+  },
+  {
+    "category": "frameworks",
+    "slug": "react-transitions",
+    "title": "React 19.3 视图过渡",
+    "keywords": [
+      "ViewTransition",
+      "React",
+      "动画",
+      "Fragment",
+      "视图切换"
+    ],
+    "summary": "给列表和详情之间的切换添加连续的视觉过渡。",
+    "body": "React 19.3 将 ViewTransition 与 Fragment Refs 转为稳定 API。用 ViewTransition 包住变化区域，以 startTransition 触发非紧急更新。浏览器不支持视图过渡时仍应能正常导航。为减少动态效果的用户取消自定义动效。",
+    "example": "import { ViewTransition, startTransition } from 'react'\n\n<button onClick={() => startTransition(() => setOpen(v => !v))}>\n  切换\n</button>\n<ViewTransition>{open ? <Detail /> : <List />}</ViewTransition>",
+    "question": "能否把受控输入框本身的更新放进过渡？",
+    "answer": "输入值必须立即跟随键盘，保持同步更新。可以延后昂贵的结果列表渲染。",
+    "links": [
+      "https://react.dev/blog/2026/09/09/react-19-3",
+      "https://react.dev/reference/react/ViewTransition",
+      "https://github.com/facebook/react/releases/tag/v19.3.1"
+    ]
+  },
+  {
+    "category": "frameworks",
+    "slug": "vue",
+    "title": "Vue 3 响应式与组合式 API",
+    "keywords": [
+      "Vue.js",
+      "Vue3",
+      "ref",
+      "computed",
+      "watch",
+      "响应式",
+      "Vapor"
+    ],
+    "summary": "用 ref 保存原始状态，computed 推导出需要展示的结果。",
+    "body": "读取响应式数据时收集依赖，写入数据时触发相关更新。计算属性会按依赖缓存结果，watch 适合发请求等副作用。12 月核对时，Vue 3.5.47 为稳定版本，3.6.0-rc.19 是候选版，试用新编译能力要单独做兼容验证。",
+    "example": "import { ref, computed } from 'vue'\nconst count = ref(2)\nconst price = ref(12)\nconst total = computed(() => price.value * count.value)\ncount.value++\nconsole.log(total.value)",
+    "question": "为什么不把 total 存成第三个可写的 ref？",
+    "answer": "这样需要同步多份状态。计算属性能跟随任一依赖变化，结果为 36。",
+    "links": [
+      "https://cn.vuejs.org/guide/essentials/computed.html",
+      "https://github.com/vuejs/core/releases/tag/v3.5.47",
+      "https://github.com/vuejs/core/releases/tag/v3.6.0-rc.19"
+    ]
+  },
+  {
+    "category": "frameworks",
+    "slug": "angular",
+    "title": "Angular Signals 的依赖追踪",
+    "keywords": [
+      "Angular",
+      "signal",
+      "computed",
+      "派生状态"
+    ],
+    "summary": "用 signal 管理可变值，用 computed 声明派生关系。",
+    "body": "Angular 会记录计算函数执行过程中实际读取的信号。依赖变化后，下一次读取派生信号才会重新计算。把网络请求和日志等外部同步留给有明确生命周期的副作用。",
+    "example": "import { signal, computed } from '@angular/core'\nconst rows = signal([1, 2])\nconst size = computed(() => rows().length)\nrows.update(old => [...old, 3])",
+    "question": "为什么推荐返回新数组？",
+    "answer": "默认以引用判断变化，原地修改可能不触发依赖更新。返回新数组后 size() 得到 3。",
+    "links": [
+      "https://angular.dev/guide/signals",
+      "https://github.com/angular/angular/releases/tag/v22.3.3"
+    ]
+  },
+  {
+    "category": "frameworks",
+    "slug": "svelte",
+    "title": "Svelte 5 的 Runes",
+    "keywords": [
+      "Svelte",
+      "$state",
+      "$derived",
+      "编译器"
+    ],
+    "summary": "让编译器识别可变状态和自动推导的数据。",
+    "body": "在 .svelte 组件里，$state 声明响应式状态，$derived 跟踪表达式中同步读取的依赖。推导尽量保持纯净。手动订阅外部资源时再用 $effect 并返回清理函数。",
+    "example": "<script>\n  let count = $state(1)\n  let double = $derived(count * 2)\n</script>\n<button onclick={() => count++}>{double}</button>",
+    "question": "把 double 写成普通的 let double = count * 2 会怎样？",
+    "answer": "只在初始化时计算一次，之后点击按钮不再跟随 count 更新。",
+    "links": [
+      "https://svelte.dev/docs/svelte/$derived",
+      "https://github.com/sveltejs/svelte/releases/tag/svelte%405.61.1"
+    ]
+  },
+  {
+    "category": "frameworks",
+    "slug": "query",
+    "title": "TanStack Query 与服务端状态",
+    "keywords": [
+      "React Query",
+      "Vue Query",
+      "数据请求",
+      "缓存",
+      "状态管理"
+    ],
+    "summary": "让不同筛选条件拥有独立缓存，并管理后台刷新。",
+    "body": "queryKey 标识一份可复用数据。请求函数依赖的页码、筛选项或用户范围发生变化时，也要更新键。staleTime 表示数据在多久内被视为新鲜，写操作成功后可以主动让相关查询失效。",
+    "example": "const query = useQuery({\n  queryKey: ['lessons', page, filter],\n  queryFn: () => listLessons(page, filter),\n  staleTime: 30_000\n})",
+    "question": "页码没放进键里会怎样？",
+    "answer": "多个页面会命中同一缓存，切页可能继续显示旧数据。页码应放进键里。",
+    "links": [
+      "https://tanstack.com/query/latest/docs/framework/react/guides/query-keys"
+    ]
+  },
+  {
+    "category": "browser",
+    "slug": "http",
+    "title": "HTTP 请求、方法与状态码",
+    "keywords": [
+      "HTTP",
+      "GET",
+      "POST",
+      "REST",
+      "404",
+      "请求头"
+    ],
+    "summary": "从一次保存操作理解请求方法和响应状态所表达的语义。",
+    "body": "GET 读取资源，PUT 常用来整体替换指定资源，POST 的语义取决于接口约定。2xx 表示成功，4xx 需要检查请求条件，5xx 表示服务端未能处理。204 没有响应体，不能直接调用 json()。",
+    "example": "const res = await fetch('/api/notes/42')\nif (!res.ok) throw new Error('HTTP ' + res.status)\nconst note = res.status === 204 ? null : await res.json()",
+    "question": "超时后可以无条件再次提交创建订单的 POST 吗？",
+    "answer": "第一次可能已经成功。先查业务结果，或和服务端约定幂等键，让重复请求对应同一笔操作。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Reference/Status"
+    ]
+  },
+  {
+    "category": "browser",
+    "slug": "cache",
+    "title": "HTTP 缓存与协商缓存",
+    "keywords": [
+      "浏览器缓存",
+      "强缓存",
+      "ETag",
+      "304",
+      "Cache-Control"
+    ],
+    "summary": "定位页面发布后仍然显示旧内容的原因。",
+    "body": "新鲜期内浏览器通常直接使用缓存。no-cache 允许保存，但复用前要向服务器验证。带上 If-None-Match 后，若 ETag 仍匹配，GET 请求可返回 304 复用本地内容。no-store 表示不存储本次响应。",
+    "example": "# HTML 入口\nCache-Control: no-cache\nETag: \"index-v5\"\n\n# 带内容哈希的静态资源\nCache-Control: public, max-age=31536000, immutable",
+    "question": "为什么静态脚本可以缓存一年？",
+    "answer": "脚本内容变化时文件名也会变化，更新后的 HTML 会引用新 URL。旧页面仍需能加载旧文件。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/Caching"
+    ]
+  },
+  {
+    "category": "browser",
+    "slug": "dns",
+    "title": "从 DNS 到 HTTPS 连接",
+    "keywords": [
+      "TCP",
+      "TLS",
+      "HTTP/2",
+      "HTTP/3",
+      "QUIC",
+      "域名解析"
+    ],
+    "summary": "按时间线读懂浏览器网络面板中的连接开销。",
+    "body": "先检查可用缓存和连接。新建连接时，DNS 把域名解析到地址。HTTP/2 常用 TCP 加 TLS，HTTP/3 基于 QUIC。复用连接能摊薄握手成本，跨域资源的详细计时还受 Timing-Allow-Origin 限制。",
+    "example": "const [n] = performance.getEntriesByType('navigation')\nconsole.table({\n  dns: n.domainLookupEnd - n.domainLookupStart,\n  connect: n.connectEnd - n.connectStart,\n  protocol: n.nextHopProtocol\n})",
+    "question": "DNS 耗时为零说明没用域名吗？",
+    "answer": "解析结果可能已被缓存，或者页面复用了现有连接。还需结合协议和请求记录判断。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/PerformanceResourceTiming"
+    ]
+  },
+  {
+    "category": "browser",
+    "slug": "cors",
+    "title": "同源策略与 CORS",
+    "keywords": [
+      "跨域",
+      "预检请求",
+      "OPTIONS",
+      "fetch"
+    ],
+    "summary": "区分浏览器发起请求和允许页面读取响应这两件事。",
+    "body": "协议、主机、端口共同决定源。跨源读取需要服务端明确允许相应来源。部分请求会先发 OPTIONS 预检，询问允许的方法与请求头。需要凭据时还要使用明确的来源并在双方启用相应选项。",
+    "example": "# 服务端针对受信任站点的响应头\nAccess-Control-Allow-Origin: https://learn.example\nVary: Origin",
+    "question": "前端改成 no-cors 就能读取跨域 JSON 吗？",
+    "answer": "不能。不透明响应无法供脚本读取内容。应与接口提供方约定允许的来源。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/HTTP/Guides/CORS"
+    ]
+  },
+  {
+    "category": "browser",
+    "slug": "render",
+    "title": "浏览器渲染与重排重绘",
+    "keywords": [
+      "DOM",
+      "CSSOM",
+      "布局",
+      "合成",
+      "回流",
+      "渲染原理"
+    ],
+    "summary": "从样式计算到合成，找到批量修改元素时的卡顿原因。",
+    "body": "布局决定元素几何位置，绘制生成视觉内容，合成把各层组合到屏幕。交替改宽度和读取几何值可能反复触发同步布局。先集中读取，再一次性写入，减少强制布局。",
+    "example": "const widths = items.map(el => el.offsetWidth)\nitems.forEach((el, i) => {\n  el.style.width = widths[i] + 10 + 'px'\n})",
+    "question": "用 requestAnimationFrame 包住交替读写就能消除强制布局吗？",
+    "answer": "不能。它改变运行时机，回调内部仍要注意读写顺序。",
+    "links": [
+      "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing"
+    ]
+  },
+  {
+    "category": "browser",
+    "slug": "stream",
+    "title": "SSE、WebSocket 与流式请求",
+    "keywords": [
+      "长连接",
+      "EventSource",
+      "实时通信",
+      "聊天",
+      "HTTP"
+    ],
+    "summary": "根据消息方向和重连需求，给实时界面选传输方式。",
+    "body": "EventSource 适合服务器持续发送文本事件，内置重连。WebSocket 适合高频双向消息。需要携带 POST 请求体并逐步读回复时，可以使用 fetch 的 ReadableStream，分块边界不一定等于消息边界。",
+    "example": "const feed = new EventSource('/api/progress')\nfeed.onmessage = e => {\n  const { percent } = JSON.parse(e.data)\n  if (percent === 100) feed.close()\n}",
+    "question": "上传后只需要接收转码进度，优先选哪个？",
+    "answer": "SSE 足够。完成、切换任务和页面卸载时都要关闭连接，避免反复订阅。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/Server-sent_events/Using_server-sent_events",
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/WebSocket"
+    ]
+  },
+  {
+    "category": "ai",
+    "slug": "streaming-ui",
+    "title": "AI SDK 与流式对话界面",
+    "keywords": [
+      "大模型",
+      "LLM",
+      "AI SDK",
+      "useChat",
+      "流式输出",
+      "React"
+    ],
+    "summary": "把等待、生成、停止和失败分别展示给用户。",
+    "body": "useChat 管理消息历史和发送状态，UIMessage 的 parts 里还可能包含工具与文件。按 type 分支渲染，给消息用稳定的 id。文本分批抵达时，如果用户已向上阅读就暂停自动滚动。模型请求交给服务端。",
+    "example": "const { messages, status, stop } = useChat()\nconst busy = status === 'submitted' || status === 'streaming'\nconst text = messages.at(-1)?.parts\n  .filter(p => p.type === 'text')\n  .map(p => p.text).join('')",
+    "question": "点击停止后要删除已经显示的文字吗？",
+    "answer": "通常保留已收到的段落，调用 stop() 终止生成，并明确标记内容未完成，允许重新生成。",
+    "links": [
+      "https://ai-sdk.dev/docs/ai-sdk-ui/chatbot"
+    ]
+  },
+  {
+    "category": "ai",
+    "slug": "rag",
+    "title": "RAG 检索增强生成",
+    "keywords": [
+      "向量检索",
+      "Embedding",
+      "知识库",
+      "大模型",
+      "LLM",
+      "召回",
+      "重排"
+    ],
+    "summary": "让问答系统引用项目文档，减少没有依据的回答。",
+    "body": "离线按标题和段落切块，保留文档地址、版本与小节。查询时结合关键词和向量召回，再重排并把少量相关片段交给模型。把片段编号映射回原文，让界面能定位引用。检索不足时应明确说明缺少依据。",
+    "example": "问题 → 关键词匹配 + 向量相似度\n     → 合并去重 → 重排 → 选 4 个片段\n     → 带来源的回答 → 校验引用编号",
+    "question": "回答引用了过时的 API，先检查哪里？",
+    "answer": "先看检索结果的版本字段。旧片段占满上下文时，应在召回前限定版本并清理旧索引，再检查生成阶段。",
+    "links": [
+      "https://ai-sdk.dev/cookbook/guides/rag-chatbot",
+      "https://ai-sdk.dev/docs/ai-sdk-core/embeddings"
+    ]
+  },
+  {
+    "category": "ai",
+    "slug": "agent",
+    "title": "AI Agent 与工具调用",
+    "keywords": [
+      "智能体",
+      "Tool Calling",
+      "Function Calling",
+      "LLM",
+      "Agent"
+    ],
+    "summary": "为模型提供边界明确的工具，控制每轮调用的成本和结果。",
+    "body": "模型生成工具名与参数，应用检查参数、用户权限并执行，再把结果返回模型。给多步任务设置步数与超时上限。高影响操作先展示确认界面，用户确认之后才执行。下面使用 AI SDK 与 Zod 定义只读工具。",
+    "example": "const lookup = tool({\n  description: '按课程编号查询标题',\n  inputSchema: z.object({ id: z.number().int().positive() }),\n  execute: async ({ id }) => findLesson(id)\n})",
+    "question": "如何避免连续重复调用同一个查询？",
+    "answer": "记录工具名和标准化参数，对相同的只读请求复用结果。再配合总步数上限与重复调用提示。",
+    "links": [
+      "https://ai-sdk.dev/docs/ai-sdk-core/tools-and-tool-calling"
+    ]
+  },
+  {
+    "category": "ai",
+    "slug": "mcp",
+    "title": "MCP 协议与设计稿协作",
+    "keywords": [
+      "模型上下文协议",
+      "Claude",
+      "Cursor",
+      "AI 编程",
+      "Figma",
+      "MCP Server",
+      "Agent"
+    ],
+    "summary": "用标准接口把设计资料和工具连接到编程助手。",
+    "body": "Host 管理交互，一个 Client 对接一个 Server。Resources 提供上下文，Tools 描述可调用操作，Prompts 提供可复用模板。按 2026-07-28 版规范进行能力协商。设计稿转页面时，先读取间距与色板，再映射到已有组件。",
+    "example": "设计选区 → 提取组件属性与设计变量\n       → 匹配组件目录 → 输出页面\n       → 比较同尺寸截图 → 人工复核交互",
+    "question": "为什么拿到一张设计截图还需要组件目录？",
+    "answer": "截图无法表达已有组件的属性、键盘行为和响应式规则。目录能帮助助手复用真实组件。",
+    "links": [
+      "https://modelcontextprotocol.io/specification/2026-07-28",
+      "https://juejin.cn/post/7688644921475924010"
+    ]
+  },
+  {
+    "category": "ai",
+    "slug": "gen-ui",
+    "title": "结构化输出与生成式 UI",
+    "keywords": [
+      "JSON Schema",
+      "Zod",
+      "OpenUI",
+      "AI",
+      "大模型",
+      "Generative UI"
+    ],
+    "summary": "让模型选择预定义组件，前端负责验证和渲染。",
+    "body": "为可用组件建立类型清单，限制字段长度与枚举值。对生成结果先做运行时校验，再映射到本地组件。流式数据尚未完整时显示占位状态。遇到未知组件回退到纯文本，保留重试入口。",
+    "example": "const Card = z.object({\n  kind: z.literal('course'),\n  title: z.string().min(1).max(60)\n})\nconst result = Card.safeParse(data)\nreturn result.success ? <Course {...result.data} /> : <Fallback />",
+    "question": "只有 TypeScript 接口就能保证模型返回合法数据吗？",
+    "answer": "不能。类型声明不会检查真实输入，需要在应用边界执行解析和验证。",
+    "links": [
+      "https://github.com/thesysdev/openui",
+      "https://zod.dev/basics"
+    ]
+  },
+  {
+    "category": "ai",
+    "slug": "evals",
+    "title": "提示词、评测与成本控制",
+    "keywords": [
+      "Prompt",
+      "提示工程",
+      "Evals",
+      "Token",
+      "AI 编程",
+      "Agent",
+      "LLM"
+    ],
+    "summary": "把一次看起来不错的演示改造成可重复的回归测试。",
+    "body": "写清目标、上下文和输出约束。把常见问法、模糊需求、无答案和长输入组成固定样本。固定数据与配置，比较改提示词前后的引用正确率、首字延迟和每次成功回答的成本。开放题抽样人工复核。",
+    "example": "样本     应满足的条件\n版本问题   引用的文档版本正确\n缺少资料   明确说明无法判定\n长对话     保留上轮约束，响应不超时",
+    "question": "平均延迟下降就说明改版更好吗？",
+    "answer": "还要看尾部延迟和答案质量。若回答缺失或被截断，平均耗时也会下降。",
+    "links": [
+      "https://www.promptfoo.dev/docs/getting-started/",
+      "https://juejin.cn/post/7710966014792810515"
+    ]
+  },
+  {
+    "category": "tools",
+    "slug": "vite",
+    "title": "Vite 8.4 与 Rolldown 构建",
+    "keywords": [
+      "Vite8",
+      "HMR",
+      "打包",
+      "Rollup",
+      "esbuild",
+      "Webpack",
+      "Rust"
+    ],
+    "summary": "理解统一打包链路的收益，设计一次可比较的构建测量。",
+    "body": "Vite 8 引入 Rolldown 统一打包流程。8.4 改进了动态导入重试时关联 CSS 的重新获取，仍要考虑浏览器支持。迁移时锁定 Node 和依赖，分别测试冷启动、热更新、生产构建与产物体积，检查插件兼容性。",
+    "example": "# 在两个独立分支上保持同样的测量步骤\nnpm ci\ntime npm run build\ndu -sh dist",
+    "question": "为什么一次构建快了不能直接说明打包器更快？",
+    "answer": "缓存、插件和机器负载都会干扰结果。分别记录冷、暖缓存下的多次测量中位数。",
+    "links": [
+      "https://vite.dev/blog/announcing-vite8-4",
+      "https://vite.dev/blog/announcing-vite8",
+      "https://juejin.cn/post/7650313866518446143",
+      "https://javascriptweekly.com/issues/815"
+    ]
+  },
+  {
+    "category": "tools",
+    "slug": "ts7",
+    "title": "TypeScript 7 原生编译器",
+    "keywords": [
+      "TS7",
+      "tsc",
+      "TypeScript 7.1 RC",
+      "ES2026",
+      "Go"
+    ],
+    "summary": "从编译、编辑器和插件三方面验证类型检查工具升级。",
+    "body": "7.0 将类型检查器移植到 Go。先用真实项目比较检查耗时和诊断输出，再验证依赖编译器 API 的插件。12 月 4 日发布的 7.1 RC 增加 es2026 目标和库声明，仍为候选版。类型声明不会为旧运行时补齐新 API。",
+    "example": "# 在升级分支记录旧版与新版结果\nnpx tsc --version\nnpx tsc --noEmit --extendedDiagnostics",
+    "question": "把 lib 指向更新的版本能让浏览器获得新方法吗？",
+    "answer": "不能。需要核对目标浏览器的实现，必要时加载兼容代码。",
+    "links": [
+      "https://devblogs.microsoft.com/typescript/announcing-typescript-7-0/",
+      "https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/",
+      "https://juejin.cn/post/7718610604923600937"
+    ]
+  },
+  {
+    "category": "tools",
+    "slug": "esm",
+    "title": "ES Modules 与按需加载",
+    "keywords": [
+      "ESM",
+      "CommonJS",
+      "import",
+      "Tree Shaking",
+      "代码分割",
+      "Webpack"
+    ],
+    "summary": "区分静态导入、动态导入与消除未使用代码。",
+    "body": "静态 import 便于构建工具分析模块关系，结合副作用信息移除未使用导出。动态 import() 返回 Promise，可以在交互发生后加载低频功能。不要把包含全局样式注册的模块误标成无副作用。",
+    "example": "async function exportReport(rows) {\n  const { toCsv } = await import('./csv.js')\n  return toCsv(rows)\n}",
+    "question": "为什么拆成动态导入后首次导出变慢？",
+    "answer": "点击时才开始加载和解析模块。可在用户聚焦导出控制时提前加载，并为失败提供重试。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Modules",
+      "https://webpack.js.org/guides/tree-shaking/"
+    ]
+  },
+  {
+    "category": "tools",
+    "slug": "pnpm",
+    "title": "pnpm 与 Monorepo 工作区",
+    "keywords": [
+      "workspace",
+      "Turborepo",
+      "包管理",
+      "依赖",
+      "锁文件"
+    ],
+    "summary": "让多个应用使用同一本地组件包，并缩小需要构建的范围。",
+    "body": "把应用放在 apps，把共享模块放在 packages。使用 workspace:* 明确要求解析本地依赖。通过包的公开入口导入，避免跨目录直接引用源码。pnpm 12.29 改进了按选择范围安装依赖的能力。",
+    "example": "# pnpm-workspace.yaml\npackages:\n  - 'apps/*'\n  - 'packages/*'\n\n# 构建站点和它依赖的工作区项目\npnpm --filter web... run build",
+    "question": "只构建 web 为什么提示找不到 UI 包产物？",
+    "answer": "共享包可能还未生成输出。让构建任务包含其上游依赖，并检查包的 exports 指向。",
+    "links": [
+      "https://pnpm.io/workspaces",
+      "https://github.com/pnpm/pnpm/releases/tag/v12.29.0"
+    ]
+  },
+  {
+    "category": "tools",
+    "slug": "ci",
+    "title": "从代码检查到 CI/CD",
+    "keywords": [
+      "GitHub Actions",
+      "Git",
+      "自动化部署",
+      "ESLint",
+      "Oxlint",
+      "Biome",
+      "工程化"
+    ],
+    "summary": "把风格、类型、行为和构建验证拆成可以定位的问题。",
+    "body": "本地保存时做格式化，提交前检查改动文件。CI 在干净环境按锁文件安装，执行静态检查、类型检查、测试与生产构建。通过后保留同一份产物用于部署。替换 ESLint 时先比较关键规则的覆盖情况。",
+    "example": "# GitHub Actions 中的验证步骤\n- run: npm ci\n- run: npm run typecheck\n- run: npm test\n- run: npm run build",
+    "question": "部署阶段为什么不重新安装最新依赖再打包？",
+    "answer": "这样上线的产物可能没有经过前面的测试。复用校验过的产物也便于快速回退。",
+    "links": [
+      "https://docs.github.com/en/actions/automating-builds-and-tests/building-and-testing-nodejs",
+      "https://github.com/oxc-project/oxc/releases/tag/oxlint_v1.98.0"
+    ]
+  },
+  {
+    "category": "style",
+    "slug": "layout",
+    "title": "Flex、Grid 与容器查询",
+    "keywords": [
+      "CSS",
+      "响应式",
+      "弹性布局",
+      "网格",
+      "Container Queries",
+      "Flexbox"
+    ],
+    "summary": "让卡片根据所在栏目宽度切换布局。",
+    "body": "工具栏沿一个方向排列适合 Flex，卡片墙需要行列对齐时适合 Grid。媒体查询读取视口条件，容器查询读取祖先的可用尺寸。给包装层设置容器类型，在内部切换排版。",
+    "example": ".slot { container-type: inline-size; }\n.card { display: grid; gap: 1rem; }\n@container (min-width: 32rem) {\n  .card { grid-template-columns: 8rem 1fr; }\n}",
+    "question": "同一张卡片出现在宽屏的窄侧栏，应该看哪个宽度？",
+    "answer": "看侧栏里容器的实际宽度，这样窄栏仍用单列。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/CSS/CSS_containment/Container_queries"
+    ]
+  },
+  {
+    "category": "style",
+    "slug": "cascade",
+    "title": "CSS 层叠层与选择器",
+    "keywords": [
+      "@layer",
+      ":has()",
+      ":where()",
+      "优先级",
+      "Tailwind CSS"
+    ],
+    "summary": "控制组件库样式与业务覆盖之间的优先顺序。",
+    "body": "先声明层顺序，再分层引入重置样式、组件与覆盖规则。同一来源下，普通声明先看层顺序，再比选择器权重。未分层的普通样式高于显式层。使用 !important 时层优先级会反转。",
+    "example": "@layer base, components, overrides;\n@layer components { #panel .title { color: navy; } }\n@layer overrides { .title { color: teal; } }",
+    "question": "示例里 #panel 内的标题是什么颜色？",
+    "answer": "teal。普通声明中 overrides 层在后，胜过前一层的高权重选择器。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/CSS/@layer"
+    ]
+  },
+  {
+    "category": "style",
+    "slug": "scroll",
+    "title": "滚动驱动动画与降级",
+    "keywords": [
+      "CSS",
+      "animation-timeline",
+      "滚动动画",
+      "视差"
+    ],
+    "summary": "让内容进入视口的过程决定动画进度。",
+    "body": "view() 把元素在滚动容器内的可见范围映射成时间线。用 animation-range 设定开始与结束区间。保留默认可见的内容，只在浏览器支持且用户允许动效时增强，避免首屏信息被隐藏。",
+    "example": "@keyframes reveal { from { opacity: .25; } }\n@supports (animation-timeline: view()) {\n  @media (prefers-reduced-motion: no-preference) {\n    .item {\n      animation: reveal linear both;\n      animation-timeline: view();\n      animation-range: entry 0% entry 100%;\n    }\n  }\n}",
+    "question": "为什么 animation-timeline 放在 animation 后面？",
+    "answer": "简写可能把时间线重置为 auto，后声明可确保使用滚动时间线。",
+    "links": [
+      "https://css-tricks.com/staggering-scroll-driven-animations-with-animation-range-start/",
+      "https://frontendfoc.us/issues/770"
+    ]
+  },
+  {
+    "category": "style",
+    "slug": "popover",
+    "title": "原生 Popover 与模态对话框",
+    "keywords": [
+      "HTML",
+      "弹窗",
+      "焦点管理",
+      "dialog",
+      "顶层",
+      "层叠上下文"
+    ],
+    "summary": "在菜单提示和需要阻止背景操作的流程之间做选择。",
+    "body": "普通 popover 展开后位于顶层，可在外部点击或按 Escape 关闭。需要限制背景交互时，使用 dialog.showModal()，为对话框命名并提供可见的关闭按钮。Safari 27.3 加入 popover=\"hint\" 等特性，旧环境优先保留基础交互。",
+    "example": "<button popovertarget=\"more\">查看解释</button>\n<div id=\"more\" popover>点击页面空白处即可关闭。</div>",
+    "question": "确认删除时选哪种控件？",
+    "answer": "需要用户先做决定时选模态 dialog。关闭后应让焦点回到触发按钮或合适的后继目标。",
+    "links": [
+      "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API",
+      "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+    ]
+  },
+  {
+    "category": "style",
+    "slug": "css-modern",
+    "title": "现代 CSS 与兼容性判断",
+    "keywords": [
+      "Baseline",
+      "@supports",
+      "伪类",
+      "媒体元素",
+      "CSS Typed OM",
+      "@function"
+    ],
+    "summary": "用跨浏览器支持信息判断何时可以减少脚本。",
+    "body": "web.dev 在 12 月回顾中把媒体元素伪类和 CSS Typed OM 列为 Baseline 新近可用。新近可用代表核心浏览器已有实现，旧版本仍需照顾。先给出基础样式，再用特性查询增强正在播放的视频。",
+    "example": "video { border: 2px solid gray; }\n@supports selector(video:playing) {\n  video:playing { border-color: green; }\n}",
+    "question": "特性查询通过就能删掉播放按钮吗？",
+    "answer": "不能。它只确认浏览器识别选择器，用户仍需要可访问的播放控制。",
+    "links": [
+      "https://web.dev/blog/web-platform-11-2026",
+      "https://dev.to/parsajiravand/css-supports-selector-checks-selectors-before-you-ship-2joi"
+    ]
+  },
+  {
+    "category": "style",
+    "slug": "hover",
+    "title": "悬停抖动与布局稳定性",
+    "keywords": [
+      "hover",
+      "换行",
+      "抖动",
+      "交互",
+      "focus-within"
+    ],
+    "summary": "解决鼠标一经过标签，操作按钮就反复出现消失的问题。",
+    "body": "悬停时插入按钮可能增大标签宽度，标签换行后鼠标离开，随后再次恢复原位。为操作区预留空间，并让键盘焦点同样能显示操作。触屏设备上应默认展示关键入口。",
+    "example": ".actions { opacity: 1; }\n@media (hover: hover) and (pointer: fine) {\n  .tag:not(:hover):not(:focus-within) .actions {\n    opacity: 0; pointer-events: none;\n  }\n}",
+    "question": "为什么切换 display: none 仍然会抖动？",
+    "answer": "隐藏时没有布局占位，显示后改变尺寸。可以预留固定宽度或采用不影响排版的浮层。",
+    "links": [
+      "https://juejin.cn/post/7718958316717719587",
+      "https://developer.mozilla.org/zh-CN/docs/Web/CSS/:focus-within"
+    ]
+  },
+  {
+    "category": "performance",
+    "slug": "vitals",
+    "title": "Core Web Vitals 核心指标",
+    "keywords": [
+      "LCP",
+      "INP",
+      "CLS",
+      "性能指标",
+      "首屏",
+      "响应"
+    ],
+    "summary": "从加载、交互和视觉稳定性三个维度评估真实体验。",
+    "body": "LCP 衡量主要内容何时显示，INP 关注用户交互到下一帧的延迟，CLS 累积意外布局偏移。按移动和桌面分别观察实际访问的第 75 百分位。实验室数据适合复现，线上数据用来判断影响范围。",
+    "example": "良好体验的参考上限\nLCP   2.5 秒\nINP   200 毫秒\nCLS   0.1",
+    "question": "首页首屏很快，但点击筛选卡住，优先看哪项？",
+    "answer": "看 INP。再从性能记录里检查输入等待、事件处理和绘制延迟。",
+    "links": [
+      "https://web.dev/articles/vitals"
+    ]
+  },
+  {
+    "category": "performance",
+    "slug": "image",
+    "title": "首屏图片与 LCP 优化",
+    "keywords": [
+      "响应式图片",
+      "懒加载",
+      "图片压缩",
+      "srcset",
+      "fetchpriority"
+    ],
+    "summary": "让浏览器尽早发现关键图片，并为它预留正确的空间。",
+    "body": "首屏大图直接出现在 HTML 里，给出宽高以保留比例。srcset 列出候选文件，sizes 描述页面中的展示宽度。关键图片慎用懒加载，高优先级只分配给真正影响首屏的资源。",
+    "example": "<img src=\"/cover-800.webp\" alt=\"山间日出\"\n  srcset=\"/cover-400.webp 400w, /cover-800.webp 800w\"\n  sizes=\"(max-width: 600px) 90vw, 400px\"\n  width=\"800\" height=\"450\" fetchpriority=\"high\">",
+    "question": "为什么不能给所有图片都加 high？",
+    "answer": "它们会争夺有限的下载资源，削弱关键图片的优先级。折叠线以下的图片可以按需加载。",
+    "links": [
+      "https://web.dev/articles/optimize-lcp"
+    ]
+  },
+  {
+    "category": "performance",
+    "slug": "inp",
+    "title": "长任务拆分与 INP",
+    "keywords": [
+      "主线程",
+      "卡顿",
+      "scheduler",
+      "yield",
+      "交互延迟"
+    ],
+    "summary": "给浏览器留下响应点击和绘制下一帧的机会。",
+    "body": "主线程处理长列表时，分段执行并定期让出控制权。scheduler.yield() 能把后续工作排到未来任务，旧环境可用定时器回退。分段粒度要按设备实测，单项计算过重时考虑 Worker。",
+    "example": "async function render(rows) {\n  for (let i = 0; i < rows.length; i++) {\n    appendRow(rows[i])\n    if (i % 50 === 49) {\n      if (globalThis.scheduler?.yield) await scheduler.yield()\n      else await new Promise(r => setTimeout(r, 0))\n    }\n  }\n}",
+    "question": "为什么 await Promise.resolve() 可能没有帮助？",
+    "answer": "后续操作仍在微任务队列中，浏览器未必有机会绘制。",
+    "links": [
+      "https://web.dev/articles/optimize-long-tasks"
+    ]
+  },
+  {
+    "category": "performance",
+    "slug": "worker",
+    "title": "Web Worker 与数据传递",
+    "keywords": [
+      "多线程",
+      "主线程",
+      "Transferable",
+      "ArrayBuffer"
+    ],
+    "summary": "把图片分析和大数据计算移出界面线程。",
+    "body": "Worker 不能直接操作 DOM。普通消息采用结构化克隆，频繁复制大量数据可能抵消收益。转移 ArrayBuffer 时把它放进转移列表，发送方随后不能继续使用原缓冲区。",
+    "example": "const worker = new Worker(\n  new URL('./compute.js', import.meta.url), { type: 'module' }\n)\nworker.onmessage = e => showResult(e.data)\nworker.postMessage(buffer, [buffer])",
+    "question": "页面离开后计算结果已无用，怎样释放资源？",
+    "answer": "终止这个专用 Worker，清除相关引用和等待中的界面状态。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Workers_API/Using_web_workers"
+    ]
+  },
+  {
+    "category": "performance",
+    "slug": "virtual",
+    "title": "虚拟列表与大数据渲染",
+    "keywords": [
+      "长列表",
+      "滚动",
+      "虚拟滚动",
+      "性能优化"
+    ],
+    "summary": "只渲染可见窗口附近的行，把节点数控制在有限范围。",
+    "body": "固定行高时，用滚动距离除以行高算第一行。上下额外保留几行减少快速滚动时的空白，用占位层维持总高度。动态行高可通过测量和累计高度索引定位。",
+    "example": "const start = Math.max(0, Math.floor(top / h) - 4)\nconst end = Math.min(rows.length, Math.ceil((top + height) / h) + 4)\nconst visible = rows.slice(start, end)\nconst offset = start * h",
+    "question": "减少 DOM 后为什么查找页面文字会漏项？",
+    "answer": "浏览器只能查到已渲染内容。提供基于原始数据的搜索，并在命中后滚动到对应行。",
+    "links": [
+      "https://tanstack.com/virtual/latest/docs/introduction"
+    ]
+  },
+  {
+    "category": "server",
+    "slug": "node",
+    "title": "Node.js 运行时与版本选择",
+    "keywords": [
+      "Node",
+      "Node26",
+      "LTS",
+      "nvm",
+      "后端",
+      "服务端"
+    ],
+    "summary": "按支持周期和依赖要求选择项目运行环境。",
+    "body": "截至本期，Node 26 进入 LTS，24 和 22 仍处于 LTS，27 处于 Alpha。新项目优先在活跃 LTS 验证依赖，把版本写进开发、CI 与部署配置。Node 的异步 I/O 不会让同步计算自动并行。",
+    "example": "# 先查看当前运行环境\nnode -p \"process.versions.node\"\nnode -p \"process.release.lts\"\nnpm pkg get engines",
+    "question": "开发机能运行而 CI 启动失败，先对比哪些信息？",
+    "answer": "核对 Node 版本、包管理器版本、操作系统与锁文件，再看原生依赖是否支持目标平台。",
+    "links": [
+      "https://nodejs.org/en/about/previous-releases"
+    ]
+  },
+  {
+    "category": "server",
+    "slug": "next",
+    "title": "Next.js 16.5 与 App Router",
+    "keywords": [
+      "NextJS",
+      "Next.js",
+      "Turbopack",
+      "RSC",
+      "SSR",
+      "服务端组件"
+    ],
+    "summary": "划分服务端数据读取与浏览器交互的边界，再分析打包结果。",
+    "body": "App Router 的页面默认是服务端组件。把使用事件和浏览器 API 的部分收敛到带 use client 的小组件，传递可序列化数据。16.5 支持构建时生成分析报告。12 月 15 日发布了 16.5.2 修复版，Go 路由仍是实验性功能。",
+    "example": "// app/page.tsx 中的服务端组件\nimport Favorite from './favorite'\n\nexport default async function Page() {\n  const item = await getLesson()\n  return <Favorite id={item.id} />\n}\n\n// 查看构建报告的终端命令为 next build --analyze",
+    "question": "为了一个收藏按钮，需要把整页改为客户端组件吗？",
+    "answer": "只需在按钮组件文件顶部声明 'use client'，页面继续在服务端读取数据。",
+    "links": [
+      "https://nextjs.org/blog/next-16-5",
+      "https://github.com/vercel/next.js/releases/tag/v16.5.2",
+      "https://nextjs.org/blog/native-languages-in-nextjs",
+      "https://nextjs.org/docs/app/getting-started/server-and-client-components"
+    ]
+  },
+  {
+    "category": "server",
+    "slug": "ssr",
+    "title": "SSR、SSG 与水合",
+    "keywords": [
+      "Hydration",
+      "服务端渲染",
+      "静态生成",
+      "CSR",
+      "ISR"
+    ],
+    "summary": "根据内容更新频率和个性化需求选择生成 HTML 的时机。",
+    "body": "SSG 在构建时生成页面，适合文档。SSR 在请求时生成页面，适合个性化内容。水合把客户端逻辑连接到已有 HTML，首次输出要与服务端一致。浏览器独有的数据可以在挂载后读取。",
+    "example": "function LocalTime({ iso }) {\n  const [label, setLabel] = useState(iso)\n  useEffect(() => setLabel(new Date(iso).toLocaleString()), [iso])\n  return <time dateTime={iso}>{label}</time>\n}",
+    "question": "为何在渲染中直接使用当前时间可能警告？",
+    "answer": "服务端与客户端的时钟、时区或执行时刻不同，首次文本可能不一致。",
+    "links": [
+      "https://react.dev/reference/react-dom/client/hydrateRoot"
+    ]
+  },
+  {
+    "category": "server",
+    "slug": "astro",
+    "title": "Astro 7.5 与岛屿架构",
+    "keywords": [
+      "Astro",
+      "Islands",
+      "局部水合",
+      "静态站点"
+    ],
+    "summary": "让内容页仅为需要交互的局部组件加载脚本。",
+    "body": "Astro 默认向浏览器发送静态 HTML。对可交互组件使用 client 指令，首屏必需控件及时加载，页面下方的图表进入可见范围再水合。7.5 改进了构建产物的可移植性，集合存储驱动等新能力仍属实验。",
+    "example": "---\nimport Chart from '../components/Chart.jsx'\n---\n<article>年度阅读报告</article>\n<Chart client:visible />",
+    "question": "首屏搜索框适合 client:visible 吗？",
+    "answer": "用户可能立刻输入，优先使用无需脚本也能提交的表单，或用 client:load 尽早启用交互。",
+    "links": [
+      "https://astro.build/blog/astro-750/",
+      "https://docs.astro.build/en/concepts/islands/"
+    ]
+  },
+  {
+    "category": "server",
+    "slug": "bff",
+    "title": "BFF 与接口聚合",
+    "keywords": [
+      "全栈",
+      "API",
+      "Node",
+      "后端",
+      "GraphQL",
+      "REST"
+    ],
+    "summary": "按一个页面的真实数据需求组织后端接口。",
+    "body": "BFF 在客户端和多个服务之间做聚合、裁剪与格式转换。并发请求能降低串行等待，但依赖越多，整页越可能被最慢服务拖累。区分关键数据与可降级模块，设置超时和部分失败策略。",
+    "example": "const [lesson, related] = await Promise.allSettled([\n  loadLesson(id), loadRelated(id)\n])\nif (lesson.status === 'rejected') throw lesson.reason\nreturn { lesson: lesson.value,\n  related: related.status === 'fulfilled' ? related.value : [] }",
+    "question": "示例把推荐失败当空数组，会损失什么信息？",
+    "answer": "界面无法区分确实没有推荐和暂时加载失败。可以增加状态字段来决定是否显示重试。",
+    "links": [
+      "https://learn.microsoft.com/zh-cn/azure/architecture/patterns/backends-for-frontends"
+    ]
+  },
+  {
+    "category": "quality",
+    "slug": "unit-test",
+    "title": "Vitest 与单元测试边界",
+    "keywords": [
+      "单测",
+      "断言",
+      "TDD",
+      "Jest",
+      "测试"
+    ],
+    "summary": "让测试覆盖业务约束和失败边界，减少对实现细节的依赖。",
+    "body": "将金额计算、排序、权限展示等规则提成纯函数。先写正常输入，再测空列表、边界值和非法输入。Vitest 5.1 可用参数化测试把多组业务样本放在一起，断言对使用者有意义的结果。",
+    "example": "import { test, expect } from 'vitest'\nimport { totalCents } from './cart'\n\ntest.each([[[], 0], [[10, 20], 30]])(\n  '按分合计 %j', (rows, expected) => {\n    expect(totalCents(rows)).toBe(expected)\n  }\n)",
+    "question": "重构内部循环后所有测试都要改，通常说明什么？",
+    "answer": "检查是否断言了内部调用次数或私有方法。只要外部契约没变，业务结果测试应依然有效。",
+    "links": [
+      "https://vitest.dev/api/",
+      "https://github.com/vitest-dev/vitest/releases/tag/v5.1.2",
+      "https://juejin.cn/post/7713524581605654591"
+    ]
+  },
+  {
+    "category": "quality",
+    "slug": "playwright",
+    "title": "Playwright 1.66 端到端测试",
+    "keywords": [
+      "E2E",
+      "自动化",
+      "浏览器测试",
+      "重试"
+    ],
+    "summary": "按用户看得见的行为验证一条完整链路。",
+    "body": "优先按角色、标签或可见名称定位元素。使用自动等待断言，避免固定延迟。1.66 可按错误消息设定重试次数，用于区分偶发的运行环境故障和可复现的产品错误。记录首次失败的 trace，持续跟踪不稳定用例。",
+    "example": "await page.goto('/')\nawait page.getByRole('searchbox').fill('闭包')\nawait page.getByRole('searchbox').press('Enter')\nawait expect(page.getByRole('link', { name: /闭包与作用域/ }))\n  .toBeVisible()",
+    "question": "为什么不直接等待两秒钟？",
+    "answer": "快机器白白等待，慢机器仍可能失败。等待结果出现能准确表达通过条件。",
+    "links": [
+      "https://github.com/microsoft/playwright/releases/tag/v1.66.0",
+      "https://playwright.dev/docs/best-practices"
+    ]
+  },
+  {
+    "category": "quality",
+    "slug": "a11y",
+    "title": "可访问性与键盘操作",
+    "keywords": [
+      "A11y",
+      "ARIA",
+      "WCAG",
+      "读屏",
+      "焦点"
+    ],
+    "summary": "让用户只用键盘也能搜索、阅读和返回。",
+    "body": "从地址栏按 Tab 检查焦点顺序与可见性。图标按钮需要可访问名称，开关应传达当前状态。搜索结果数量可以用礼貌播报区域更新。自动扫描之外，还要实际用键盘和读屏软件走完流程。",
+    "example": "<button aria-label=\"收藏文章\" aria-pressed=\"false\">\n  <svg aria-hidden=\"true\"></svg>\n</button>\n<p role=\"status\">找到 6 条结果</p>",
+    "question": "图标加了 title 就足够吗？",
+    "answer": "触屏和部分辅助技术不一定可靠读取。优先使用按钮可见文本或明确的 aria-label。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/Accessibility/ARIA/Reference/Roles/button_role",
+      "https://dev.to/smtahosin/your-100-lighthouse-a11y-score-is-a-lie-the-visual-architecture-guide-to-the-browser-50l7"
+    ]
+  },
+  {
+    "category": "quality",
+    "slug": "forms",
+    "title": "表单校验与错误提示",
+    "keywords": [
+      "表单",
+      "可用性",
+      "验证",
+      "输入体验"
+    ],
+    "summary": "把错误与对应字段关联，让用户知道下一步如何修正。",
+    "body": "先选择合适的输入类型和原生约束。校验失败后，用可见的文字说明原因，通过 aria-describedby 关联提示。保留已经输入的值，多字段失败时将焦点移到错误摘要或首个错误字段。",
+    "example": "<label for=\"mail\">邮箱</label>\n<input id=\"mail\" type=\"email\" aria-invalid=\"true\"\n  aria-describedby=\"mail-error\" value=\"user@\">\n<p id=\"mail-error\">请补全 @ 后面的域名</p>",
+    "question": "修正输入后要同步更新哪些内容？",
+    "answer": "移除过时的提示与错误状态，确保视觉样式和辅助技术都能反映新结果。",
+    "links": [
+      "https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-invalid"
+    ]
+  },
+  {
+    "category": "quality",
+    "slug": "observability",
+    "title": "前端监控与错误归因",
+    "keywords": [
+      "可观测性",
+      "错误监控",
+      "Source Map",
+      "异常",
+      "日志"
+    ],
+    "summary": "从用户报告定位到版本和具体交互步骤。",
+    "body": "区分运行时错误、未处理的 Promise 拒绝和接口失败。记录必要的版本号、路由模板和错误类型，避免采集输入内容。按发布版本关联 Source Map，并按受影响的会话数排序处理。",
+    "example": "window.addEventListener('unhandledrejection', e => {\n  report({ release, route: routeName,\n    type: e.reason instanceof Error ? e.reason.name : 'unknown' })\n})",
+    "question": "同一条错误一分钟上报一千次就影响了一千人吗？",
+    "answer": "未必。单个页面循环也会制造大量事件，需要同时看去重后的会话数。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/unhandledrejection_event"
+    ]
+  },
+  {
+    "category": "architecture",
+    "slug": "components",
+    "title": "组件设计与复合组件",
+    "keywords": [
+      "组件库",
+      "React",
+      "状态提升",
+      "受控组件"
+    ],
+    "summary": "给组件划分清晰的数据、展示和行为边界。",
+    "body": "如果多个面板要共享当前选项，让父组件持有 value，子组件通过 onChange 报告意图。复合组件允许调用方自由组织标题和内容，内部通过上下文传递共同状态。只有单一局部使用时，内部状态更简单。",
+    "example": "const [tab, setTab] = useState('all')\nreturn <Tabs value={tab} onChange={setTab}>\n  <Tab value=\"all\">全部</Tab>\n  <Tab value=\"saved\">收藏</Tab>\n</Tabs>",
+    "question": "为什么直接在子组件里复制传入的 value 容易出错？",
+    "answer": "会出现两个事实来源。父级切换后子级副本可能仍停留在旧值。",
+    "links": [
+      "https://zh-hans.react.dev/learn/sharing-state-between-components"
+    ]
+  },
+  {
+    "category": "architecture",
+    "slug": "tokens",
+    "title": "设计系统与 Design Tokens",
+    "keywords": [
+      "CSS 变量",
+      "组件库",
+      "暗色模式",
+      "Figma"
+    ],
+    "summary": "用语义变量管理主题，让组件不必分别判断当前配色。",
+    "body": "分离基础色值和业务语义。组件只使用文字、表面和强调色等语义变量。替换主题时在作用域内重写语义层，并在悬停、选中、禁用等状态逐一验证对比度。",
+    "example": ":root { --paper: #fff; --ink: #171717; }\n[data-theme=\"dark\"] { --paper: #222; --ink: #fff; }\n.panel { background: var(--paper); color: var(--ink); }",
+    "question": "警告色和删除按钮现在相同，为什么要保留两个变量？",
+    "answer": "两个语义未来可能独立调整。可以先指向同一基础色值，避免把组件绑死。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/CSS/Using_CSS_custom_properties",
+      "https://www.designtokens.org/tr/drafts/format/"
+    ]
+  },
+  {
+    "category": "architecture",
+    "slug": "storybook",
+    "title": "Storybook 组件场景与回归",
+    "keywords": [
+      "设计系统",
+      "可视化测试",
+      "组件文档",
+      "快照"
+    ],
+    "summary": "把组件的空态、错误、超长内容做成可重复查看的样例。",
+    "body": "为每种重要状态建立一个 story，以 args 注入输入。用交互测试覆盖切换行为，用截图比较视觉差异。固定时间、字体和动画时机，避免无关像素变化掩盖真正问题。",
+    "example": "import { LessonList } from './LessonList'\nexport default { component: LessonList }\nexport const Empty = { args: { items: [] } }\nexport const Loading = { args: { loading: true } }",
+    "question": "为什么有加载截图还要测试从加载到空态的过程？",
+    "answer": "单个快照不能证明状态能正确切换，也无法发现旧内容短暂闪现。",
+    "links": [
+      "https://storybook.js.org/docs/writing-stories",
+      "https://github.com/storybookjs/storybook/releases/tag/v11.0.6"
+    ]
+  },
+  {
+    "category": "architecture",
+    "slug": "microfrontends",
+    "title": "微前端与模块联邦",
+    "keywords": [
+      "Module Federation",
+      "微前端",
+      "架构",
+      "Webpack"
+    ],
+    "summary": "在独立发版和运行时复杂度之间做取舍。",
+    "body": "当团队确实需要独立交付时，宿主负责路由、错误兜底和统一导航，远程模块通过公开契约暴露页面。共享 React 等依赖时对齐版本，并定义模块加载失败时其他页面的行为。",
+    "example": "// 远程应用的 Module Federation 配置片段\n{\n  name: 'catalog',\n  exposes: { './Page': './src/Page' },\n  shared: { react: { singleton: true } }\n}",
+    "question": "只有一个团队且总是一起发版，应该先做什么？",
+    "answer": "先按业务域拆模块，维护显式依赖和测试边界，避免提前引入远程加载成本。",
+    "links": [
+      "https://webpack.js.org/concepts/module-federation/"
+    ]
+  },
+  {
+    "category": "architecture",
+    "slug": "state",
+    "title": "状态建模与有限状态机",
+    "keywords": [
+      "状态管理",
+      "Redux",
+      "Zustand",
+      "Pinia",
+      "数据流"
+    ],
+    "summary": "避免多个布尔值让页面同时处于加载、成功和失败状态。",
+    "body": "先列互斥状态和允许的事件，再写转换函数。当前页签可以放 URL，组件临时输入留在本地，多处共享的业务数据再进 store。对并发请求保留请求编号，忽略过期响应。",
+    "example": "function transition(state, event) {\n  if (event === 'submit') return 'loading'\n  if (state === 'loading' && event === 'ok') return 'success'\n  if (state === 'loading' && event === 'fail') return 'error'\n  return state\n}",
+    "question": "如何让出错后的重试更容易推理？",
+    "answer": "复用 submit 事件回到 loading，同时清除旧错误。用转换表测试每个事件的下一状态。",
+    "links": [
+      "https://redux.js.org/style-guide/",
+      "https://zh-hans.react.dev/learn/choosing-the-state-structure"
+    ]
+  },
+  {
+    "category": "cross",
+    "slug": "rn",
+    "title": "React Native 0.89 与应用生命周期",
+    "keywords": [
+      "RN",
+      "Expo",
+      "iOS",
+      "Android",
+      "移动端",
+      "Swift"
+    ],
+    "summary": "应用从前台退到后台时，暂停轮询和不必要的动画。",
+    "body": "0.89 增加 useAppState 钩子，新项目默认使用 Swift Package Manager，并默认开启共享动画后端。应用级活跃状态与页面焦点是两个不同条件，只有页面可见且应用活跃时才恢复昂贵任务。",
+    "example": "应用进入后台 → 暂停轮询并保存进度\n应用恢复前台 → 检查页面焦点和数据时效\n页面仍可见且数据已过期 → 刷新一次并恢复轮询",
+    "question": "用户切换到底部另一页，应用还在前台，要继续旧页轮询吗？",
+    "answer": "若数据只服务于旧页，应在页面失去焦点时暂停，并清理定时器。",
+    "links": [
+      "https://reactnative.dev/blog/2026/12/09/react-native-0.89"
+    ]
+  },
+  {
+    "category": "cross",
+    "slug": "electron",
+    "title": "Electron 桌面应用分层",
+    "keywords": [
+      "桌面端",
+      "IPC",
+      "Tauri",
+      "跨平台",
+      "React"
+    ],
+    "summary": "区分主进程、预加载层和渲染进程的职责。",
+    "body": "主进程负责窗口与系统集成，渲染进程展示页面，预加载脚本用窄接口连接两侧。以字帖应用为例，预览复用 Web 组件，文件选择和保存交给主进程，跨层只传必要的数据。",
+    "example": "// 预加载脚本只暴露特定操作\ncontextBridge.exposeInMainWorld('documents', {\n  choose: () => ipcRenderer.invoke('document:choose')\n})",
+    "question": "用户取消了文件选择，界面应如何处理？",
+    "answer": "主进程返回明确的取消结果，界面恢复原状态，保留已编辑的数据。",
+    "links": [
+      "https://www.electronjs.org/docs/latest/tutorial/process-model",
+      "https://juejin.cn/post/7712373269949841408"
+    ]
+  },
+  {
+    "category": "cross",
+    "slug": "mini",
+    "title": "小程序渲染与数据更新",
+    "keywords": [
+      "微信小程序",
+      "Taro",
+      "uni-app",
+      "setData",
+      "跨端"
+    ],
+    "summary": "减少逻辑层与视图层之间传输的无关数据。",
+    "body": "小程序的逻辑和渲染往往位于不同环境。高频发送整张列表会增加序列化和渲染负担。使用具体路径只更新变化字段，把同一轮变更合并提交。在低端真机检查长列表交互。",
+    "example": "const i = 3\nthis.setData({\n  ['rows[' + i + '].selected']: true,\n  selectedCount: this.data.selectedCount + 1\n})",
+    "question": "选择一行就把全部商品再传一遍有什么代价？",
+    "answer": "传输量随列表规模增长，还可能带来无关渲染。只更新变化的路径，并防止重复计数。",
+    "links": [
+      "https://developers.weixin.qq.com/miniprogram/dev/reference/api/Page.html",
+      "https://github.com/NervJS/taro"
+    ]
+  },
+  {
+    "category": "cross",
+    "slug": "pwa",
+    "title": "PWA 与离线体验",
+    "keywords": [
+      "Service Worker",
+      "Cache API",
+      "离线缓存",
+      "安装"
+    ],
+    "summary": "在网络不稳定时提供可理解的页面和恢复入口。",
+    "body": "Web App Manifest 描述安装后的外观。Service Worker 可以为特定范围内的请求提供缓存响应。版本化静态资源适合优先缓存，时间敏感的数据优先请求网络，离线回退要标明更新时间。",
+    "example": "if ('serviceWorker' in navigator) {\n  await navigator.serviceWorker.register('/sw.js')\n}",
+    "question": "为什么刚注册成功刷新前页面仍可能无法离线使用？",
+    "answer": "新 Worker 需要安装、激活并取得页面控制权。还应确认所需资源实际进入缓存。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/Progressive_web_apps/Guides/Offline_and_background_operation"
+    ]
+  },
+  {
+    "category": "cross",
+    "slug": "mobile",
+    "title": "移动端视口与安全区域",
+    "keywords": [
+      "H5",
+      "刘海屏",
+      "WebView",
+      "键盘",
+      "dvh"
+    ],
+    "summary": "应对地址栏变化、底部手势区域与软键盘遮挡。",
+    "body": "dvh 跟随动态视口高度，svh 适合需要稳定占用空间的页面。配合 viewport-fit=cover 时用 env 预留安全区域。软键盘行为依平台而异，真机测试输入框聚焦后的可见性。",
+    "example": ".page { min-height: 100vh; min-height: 100dvh; }\n.actions {\n  padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));\n}",
+    "question": "改成 100dvh 后还要检查软键盘吗？",
+    "answer": "要。部分浏览器只改变视觉视口，可借助 VisualViewport 观察可见区域，并让当前输入框滚动到可见位置。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/VisualViewport",
+      "https://webkit.org/blog/18661/webkit-features-for-safari-27-3/"
+    ]
+  },
+  {
+    "category": "graphics",
+    "slug": "canvas",
+    "title": "Canvas 与高清屏绘制",
+    "keywords": [
+      "2D",
+      "画布",
+      "DPR",
+      "像素比"
+    ],
+    "summary": "把 CSS 展示尺寸和实际绘图像素分开设置。",
+    "body": "Canvas 的绘图缓冲区决定实际像素数量。根据设备像素比放大缓冲区，再用变换把绘图坐标还原到 CSS 像素。重设宽高会清空状态，需要重新设置变换并绘制。",
+    "example": "const d = window.devicePixelRatio || 1\ncanvas.style.cssText = 'width:300px;height:150px'\ncanvas.width = 300 * d\ncanvas.height = 150 * d\nconst ctx = canvas.getContext('2d')\nctx.scale(d, d)\nctx.fillRect(10, 10, 20, 20)",
+    "question": "DPR 从 1 提高到 3，缓冲区像素数量变成多少倍？",
+    "answer": "宽和高各变成 3 倍，总量变成 9 倍。大画布可限制最高比例。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/Window/devicePixelRatio"
+    ]
+  },
+  {
+    "category": "graphics",
+    "slug": "svg",
+    "title": "SVG、坐标系与数据图表",
+    "keywords": [
+      "矢量图",
+      "viewBox",
+      "D3",
+      "ECharts",
+      "图表"
+    ],
+    "summary": "把数据范围映射到可缩放的图形坐标。",
+    "body": "viewBox 定义内部坐标范围，CSS 负责页面展示尺寸。SVG 的 y 轴默认向下，柱状图的顶部通常要用基线减高度。为图表配文字摘要，重要值也应能通过表格读取。",
+    "example": "<svg viewBox=\"0 0 100 60\" role=\"img\" aria-label=\"销量从20升至40\">\n  <rect x=\"10\" y=\"40\" width=\"30\" height=\"20\" />\n  <rect x=\"60\" y=\"20\" width=\"30\" height=\"40\" />\n</svg>",
+    "question": "第三根柱子要画出数值 50，基线为 60 时 y 是多少？",
+    "answer": "y 等于 10。增加横向空间后还要同步更新 viewBox 的宽度。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/SVG/Reference/Attribute/viewBox"
+    ]
+  },
+  {
+    "category": "graphics",
+    "slug": "three",
+    "title": "Three.js 大场景与 LOD",
+    "keywords": [
+      "3D",
+      "WebGL",
+      "GLB",
+      "可视化大屏",
+      "数字孪生"
+    ],
+    "summary": "按观察距离切换模型细节，控制大屏的渲染成本。",
+    "body": "近处保留门窗和构件，远处只展示建筑轮廓。LOD 按距离切换网格，复用几何体与材质可进一步减少开销。切换页面时停止动画循环，按所有权释放几何体、材质与纹理。",
+    "example": "const tower = new THREE.LOD()\ntower.addLevel(detailed, 0)\ntower.addLevel(medium, 50)\ntower.addLevel(simple, 150)\nscene.add(tower)",
+    "question": "载入压缩模型后为什么仍可能掉帧？",
+    "answer": "压缩主要减少传输字节。还要观察绘制调用、三角形数量、纹理显存与每帧脚本耗时。",
+    "links": [
+      "https://threejs.org/docs/#LOD",
+      "https://juejin.cn/post/7687436260063100963",
+      "https://juejin.cn/post/7708639137272102966"
+    ]
+  },
+  {
+    "category": "graphics",
+    "slug": "webgpu",
+    "title": "WebGPU 与能力检测",
+    "keywords": [
+      "GPU",
+      "WGSL",
+      "着色器",
+      "WebGL",
+      "并行计算"
+    ],
+    "summary": "按设备实际能力选择图形和计算路径。",
+    "body": "Adapter 代表可用的适配器，Device 用于创建资源与提交命令。获得 navigator.gpu 只说明有接口，申请适配器或设备仍可能失败。应设计兼容路径，长任务还需处理设备丢失。",
+    "example": "async function getDevice() {\n  try {\n    const adapter = await navigator.gpu?.requestAdapter()\n    return adapter ? await adapter.requestDevice() : null\n  } catch { return null }\n}",
+    "question": "没有可用设备时应如何展示数据看板？",
+    "answer": "降级到 WebGL、Canvas 或静态图表，同时保留核心数字和可访问的文字表格。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/WebGPU_API"
+    ]
+  },
+  {
+    "category": "graphics",
+    "slug": "wasm",
+    "title": "WebAssembly 与计算密集型任务",
+    "keywords": [
+      "Wasm",
+      "Rust",
+      "PDF",
+      "图像处理",
+      "性能优化"
+    ],
+    "summary": "评估在前端引入 Wasm 处理大批量图形数据的收益。",
+    "body": "将稳定、计算密集的内核移到 Wasm，界面与异步调度保留在 JavaScript。尽量批量传入数据，减少跨边界复制。测量下载、实例化、计算和结果转换的端到端耗时，并与纯 JS 版本对照。",
+    "example": "const { instance } = await WebAssembly.instantiateStreaming(\n  fetch('/math.wasm'), {}\n)\n// 模块事先导出了 sum 函数\nconsole.log(instance.exports.sum(2, 3))",
+    "question": "为什么小数组计算未必更快？",
+    "answer": "模块加载和跨边界调用可能超过计算本身。可以复用实例、批量处理，并把重计算放在 Worker 中。",
+    "links": [
+      "https://developer.mozilla.org/en-US/docs/WebAssembly/Reference/JavaScript_interface/instantiateStreaming_static",
+      "https://juejin.cn/post/7685644889096011827"
+    ]
+  },
+  {
+    "category": "frameworks",
+    "slug": "nuxt",
+    "title": "Nuxt 4.7 与 Vue 全栈渲染",
+    "keywords": [
+      "Nuxt.js",
+      "Vue",
+      "SSR",
+      "服务端渲染",
+      "Nitro"
+    ],
+    "summary": "让首屏数据随服务端渲染结果传到客户端，避免重复请求。",
+    "body": "useFetch 会把首屏数据随页面传输，以便水合时复用。动态参数要参与请求键或响应式 URL 的计算。Nuxt 4.7 增加运行时配置校验，Nitro v3 和 WebMCP 相关能力仍需区分实验性选项。",
+    "example": "<script setup lang=\"ts\">\nconst route = useRoute()\nconst { data, status, error } = await useFetch(\n  () => '/api/lessons/' + route.params.id\n)\n</script>",
+    "question": "为什么直接在组件初始化时执行 $fetch 可能请求两次？",
+    "answer": "服务端和客户端都可能执行该组件。useFetch 会在水合时复用已经序列化的响应。",
+    "links": [
+      "https://nuxt.com/blog/v4-7",
+      "https://nuxt.com/docs/4.x/api/composables/use-fetch"
+    ]
+  },
+  {
+    "category": "server",
+    "slug": "tanstack-start",
+    "title": "TanStack Start 与类型安全路由",
+    "keywords": [
+      "TanStack Router",
+      "React",
+      "SSR",
+      "Server Functions",
+      "全栈"
+    ],
+    "summary": "从路由参数到数据加载，让导航与页面共享同一份类型。",
+    "body": "TanStack Start 基于 TanStack Router，提供文档级 SSR、流式渲染和服务端函数。将导航路径与动态参数分开传给 Link，可以在开发时发现遗漏参数。外部 URL 和服务端输入仍要做运行时验证。",
+    "example": "// 已声明 /lessons/$id 路由\n<Link to=\"/lessons/$id\" params={{ id: 'vue' }}>\n  Vue 响应式\n</Link>",
+    "question": "用户手工输入了不存在的课程 ID，类型系统能阻止吗？",
+    "answer": "不能。路由加载函数要验证资源是否存在，并在缺失时显示找不到内容的页面。",
+    "links": [
+      "https://tanstack.com/start/latest/docs/framework/react/overview",
+      "https://2026.stateofjs.com/en-US/libraries/meta-frameworks/"
+    ]
+  },
+  {
+    "category": "ai",
+    "slug": "devtools-agent",
+    "title": "Chrome DevTools 与 AI 编程助手",
+    "keywords": [
+      "Agent",
+      "MCP",
+      "开发者工具",
+      "上下文批注",
+      "Agent Skills",
+      "AI编程"
+    ],
+    "summary": "将可复现的页面问题和预期行为交给编程助手。",
+    "body": "12 月 8 日，Chrome 团队介绍了 DevTools 上下文批注。选取元素或请求后，可以围绕具体对象描述问题。搭配 Modern Web Guidance 的平台实践，修复后仍应在原来的视口、数据和交互状态复查。只提供完成任务所需的公开或脱敏上下文。",
+    "example": "对象：移动端导航里的搜索图标\n环境：390px 视口，中文标题，浅色模式\n预期：三个图标垂直居中，键盘焦点清晰\n复查：同尺寸复测，再切到 320px 和深色模式",
+    "question": "为什么只看改动后的截图不够？",
+    "answer": "截图无法说明键盘操作、请求状态与布局变化过程。还要执行相关操作并核对最终行为。",
+    "links": [
+      "https://developer.chrome.com/blog/devtools-agents-context-comments",
+      "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "https://developer.chrome.com/blog/modern-web-guidance-recap"
+    ]
+  },
+  {
+    "category": "ai",
+    "slug": "webmcp",
+    "title": "WebMCP 与网页工具设计",
+    "keywords": [
+      "AI Agent",
+      "浏览器",
+      "WebMCP",
+      "工具调用"
+    ],
+    "summary": "把网页中的业务动作描述成有名称、参数和明确结果的工具。",
+    "body": "Chrome 的 WebMCP 仍处于试验阶段。网页可以把查找商品等能力提供给浏览器里的助手。工具的名称与参数应贴近业务语义，和可见界面复用同一套校验。保留普通交互路径，让没有相关能力的设备也可使用。",
+    "example": "工具名：searchLessons\n输入：关键词、可选分类\n输出：标题、摘要与网页链接\n空结果：返回空列表并提示可用分类",
+    "question": "为什么按业务任务设计工具比按页面按钮设计更稳定？",
+    "answer": "布局调整会改变按钮位置，业务输入与输出通常更稳定，也便于单独验证功能。",
+    "links": [
+      "https://developer.chrome.com/blog/ai-shopify-webmcp-origin-trial",
+      "https://shopify.engineering/webmcp"
+    ]
+  },
+  {
+    "category": "style",
+    "slug": "tailwind",
+    "title": "Tailwind CSS 4.3 与实用类",
+    "keywords": [
+      "TailwindCSS",
+      "原子化 CSS",
+      "主题",
+      "响应式"
+    ],
+    "summary": "用固定的样式集合表达变体，保持构建工具能识别完整类名。",
+    "body": "Tailwind 从源码扫描完整类名。动态拼接颜色名时，构建阶段可能无法生成对应样式。把语义状态映射到完整类名，使用主题变量统一设计。4.3 还补充了滚动条样式和更多逻辑属性实用类。",
+    "example": "const tone = {\n  success: 'bg-green-100 text-green-900',\n  warning: 'bg-yellow-100 text-yellow-900'\n}\nreturn <span className={tone[status]}>{label}</span>",
+    "question": "来自接口的状态超过已有集合怎么办？",
+    "answer": "先验证状态，再映射到预设类名。为未知值提供中性样式和可读文案。",
+    "links": [
+      "https://tailwindcss.com/blog/tailwindcss-v4-3",
+      "https://tailwindcss.com/docs/detecting-classes-in-source-files"
+    ]
+  },
+  {
+    "category": "basics",
+    "slug": "debounce",
+    "title": "防抖与节流",
+    "keywords": [
+      "JS",
+      "debounce",
+      "throttle",
+      "JavaScript",
+      "输入搜索"
+    ],
+    "summary": "根据用户停止输入和持续滚动两种情境控制执行频率。",
+    "body": "尾部防抖在最后一次调用后等待指定间隔，适合远程联想。节流在持续输入时限制调用频率，适合记录滚动位置。防抖无法取消已经发出的请求，还要防止旧响应覆盖新输入。",
+    "example": "function debounce(fn, delay) {\n  let timer\n  return (...args) => {\n    clearTimeout(timer)\n    timer = setTimeout(() => fn(...args), delay)\n  }\n}",
+    "question": "每隔 100 毫秒输入一个字，共输入五次，防抖设为 300 毫秒，会执行几次？",
+    "answer": "只有最后一次等待完成，共执行一次，约在首次输入后 700 毫秒触发。",
+    "links": [
+      "https://developer.mozilla.org/en-US/docs/Glossary/Debounce",
+      "https://developer.mozilla.org/en-US/docs/Glossary/Throttle"
+    ]
+  },
+  {
+    "category": "basics",
+    "slug": "prototype",
+    "title": "JavaScript 原型链与 this",
+    "keywords": [
+      "JS",
+      "继承",
+      "prototype",
+      "class",
+      "this",
+      "对象"
+    ],
+    "summary": "区分属性查找位置与普通函数调用时的接收者。",
+    "body": "读取属性时先找对象自身，再沿原型链向上查找，直到命中或到达 null。以对象方法的形式调用普通函数时，this 通常是点号左侧的对象。箭头函数从外层作用域捕获 this。",
+    "example": "const base = { label() { return this.name } }\nconst a = Object.create(base)\na.name = '前端'\nconsole.log(a.label(), Object.hasOwn(a, 'label'))",
+    "question": "两个输出分别是什么？",
+    "answer": "前端和 false。label 来自原型，但调用时接收者是 a，方法读取了 a 自己的 name。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain"
+    ]
+  },
+  {
+    "category": "basics",
+    "slug": "money",
+    "title": "浮点数、金额与精度",
+    "keywords": [
+      "JS",
+      "JavaScript",
+      "小数",
+      "精度",
+      "金额",
+      "Math"
+    ],
+    "summary": "把显示格式、金额存储和舍入规则分开。",
+    "body": "二进制浮点无法精确表示很多十进制小数。收到以分为单位的安全整数时可以直接相加，展示时再格式化。接口若返回十进制字符串，应按业务精度解析或使用十进制库，明确税费与折扣的舍入时机。",
+    "example": "const cents = 1990 + 10\nconst show = new Intl.NumberFormat('zh-CN', {\n  style: 'currency', currency: 'CNY'\n})\nconsole.log(show.format(cents / 100))",
+    "question": "给每个数字都调用 toFixed(2) 再求和可行吗？",
+    "answer": "它返回字符串，直接相加会拼接，而且中途舍入可能累计误差。应先约定数值单位和舍入步骤。",
+    "links": [
+      "https://juejin.cn/post/7717844350727110696",
+      "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat"
+    ]
+  },
+  {
+    "category": "browser",
+    "slug": "storage",
+    "title": "浏览器存储与离线数据",
+    "keywords": [
+      "Cookie",
+      "localStorage",
+      "sessionStorage",
+      "IndexedDB",
+      "本地存储"
+    ],
+    "summary": "按数据规模、生命周期与访问方式选择存储。",
+    "body": "localStorage 同源共享且同步读写，适合少量偏好设置。sessionStorage 还按标签页隔离。IndexedDB 异步保存较大的结构化数据。Cookie 会按作用范围随请求发送。存储可能被禁用或清理，重要数据应有恢复路径。",
+    "example": "function loadTheme() {\n  try {\n    return localStorage.getItem('theme') ?? 'light'\n  } catch { return 'light' }\n}",
+    "question": "为什么换一台设备就看不到本地收藏？",
+    "answer": "浏览器存储局限在当前设备、配置和站点来源，跨设备同步需要额外的同步服务。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/Web_Storage_API",
+      "https://developer.mozilla.org/zh-CN/docs/Web/API/IndexedDB_API"
+    ]
+  },
+  {
+    "category": "browser",
+    "slug": "privacy",
+    "title": "前端安全与数据最小化",
+    "keywords": [
+      "个人信息",
+      "Web 安全",
+      "隐私",
+      "日志",
+      "权限"
+    ],
+    "summary": "从一个表单开始减少不必要的数据收集与展示。",
+    "body": "明确每个字段的使用目的。只把当前页面需要的信息发到浏览器，服务端检查访问权限。记录统计事件时优先使用类别和计数，避免把用户输入、完整网址或身份信息带入分析平台。",
+    "example": "// 只统计搜索结果区间\nconst bucket = count === 0 ? 'empty' : count < 5 ? 'few' : 'many'\nrecord({ event: 'search', bucket })",
+    "question": "统计无结果比例是否需要保存每一次原始搜索词？",
+    "answer": "不需要。用空结果次数除以搜索总次数就能得到比例。",
+    "links": [
+      "https://w3ctag.github.io/privacy-principles/"
+    ]
+  },
+  {
+    "category": "tools",
+    "slug": "git",
+    "title": "Git 分支与可审查的变更",
+    "keywords": [
+      "版本控制",
+      "GitHub",
+      "代码审查",
+      "Pull Request"
+    ],
+    "summary": "把一次需求拆成独立、可说明、能验证的提交。",
+    "body": "在独立分支上围绕一个目标修改，提交前分别看工作区和暂存区的差异。说明变更动机、用户可见结果和测试方式。样式调整涉及多种视口时，附上同尺寸的前后对比。",
+    "example": "git status --short\ngit diff\ngit diff --staged\ngit log -5 --oneline",
+    "question": "为什么 git diff 没有输出但仍有待提交修改？",
+    "answer": "修改可能已暂存。使用 git diff --staged 对比暂存区与当前提交。",
+    "links": [
+      "https://git-scm.com/docs/git-diff"
+    ]
+  },
+  {
+    "category": "architecture",
+    "slug": "i18n",
+    "title": "国际化与多语言布局",
+    "keywords": [
+      "i18n",
+      "RTL",
+      "Intl",
+      "本地化"
+    ],
+    "summary": "让数字、日期、语序与方向跟随界面语言。",
+    "body": "把整句交给翻译资源，通过占位符插入数字。Intl 用来格式化数字和复数规则。用逻辑属性描述间距，设置正确的 lang 与 dir。对长文本、从右向左的书写方向和混合数字做截图验证。",
+    "example": "const n = new Intl.NumberFormat('de-DE').format(1234.5)\n// 德语通常显示 1.234,5\n\n// 布局示例\n// .card { padding-inline-start: 1rem; }",
+    "question": "为什么不能只把中文逐词替换掉？",
+    "answer": "其他语言可能改变语序、复数形式和文字方向。需要以完整语义句作为翻译单位。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Intl",
+      "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Logical_properties_and_values/Basic_concepts"
+    ]
+  },
+  {
+    "category": "performance",
+    "slug": "prefetch",
+    "title": "预加载与导航预取",
+    "keywords": [
+      "preload",
+      "prefetch",
+      "资源优先级",
+      "路由"
+    ],
+    "summary": "按当前页面与未来导航的需要安排资源下载。",
+    "body": "preload 提示浏览器尽早获取当前页即将用到的资源，需声明正确的 as 和跨源模式。prefetch 可以低优先级准备后续可能访问的内容。框架路由还可能维护独立缓存，预取策略要结合实际导航记录。",
+    "example": "<link rel=\"preload\" href=\"/ui.woff2\" as=\"font\"\n  type=\"font/woff2\" crossorigin>\n<link rel=\"prefetch\" href=\"/next.html\">",
+    "question": "预加载以后为何仍会下载两次？",
+    "answer": "检查 URL、资源类型和跨源模式是否与真正的使用请求一致。也要检查浏览器是否提示资源未被使用。",
+    "links": [
+      "https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Attributes/rel/preload",
+      "https://nextjs.org/blog/next-16-5"
+    ]
+  }
+]

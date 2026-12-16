@@ -1,0 +1,85 @@
+<svg viewBox="0 0 522 340" xmlns="http://www.w3.org/2000/svg" fill="none">
+<title>捧着蓝色编程书向你挥手的小电脑</title>
+<defs>
+  <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(30)"><circle fill="#1c1a16" r=".95" cx="2" cy="2"/></pattern>
+  <pattern id="yellowdots" width="7" height="7" patternUnits="userSpaceOnUse"><circle fill="#f4bf22" r="1.5" cx="2" cy="2"/></pattern>
+</defs>
+<g stroke="#1b1a17" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<!-- ink trail, decorative glyphs -->
+<path d="M28 218C6 152 147 136 107 89C84 68 56 119 121 117Q152 115 168 94" stroke-width="2.4" stroke-dasharray="6 8"/>
+<path d="M110 34q11 13 19 14m-1-38 12 24m14-31 0 20" stroke-width="5"/>
+<path d="M380 258q42 8 58-21t30-12q9 17-23 19t-17-41l8-15" stroke-width="2.4" stroke-dasharray="6 8"/>
+<g fill="#ffd139">
+<path d="M59 65Q82 61 84 37Q88 62 107 65Q84 70 82 91Q79 68 59 65Z" stroke-width="3"/>
+<path d="M453 37Q469 33 475 16Q476 35 491 42Q473 43 467 62Q468 43 453 37Z" stroke-width="3"/>
+<path d="M415 290q13-3 15-17 3 14 14 17-12 2-15 18-2-14-14-18Z" stroke-width="2.7"/>
+</g>
+<path fill="#191816" stroke-width="1.5" d="M366 22q1 12 13 14-12 2-14 15-2-13-14-15 13-2 15-14ZM46 254q2 12 14 15-12 2-16 17-2-15-15-17 15-3 17-15Z"/>
+<path d="m462 119 16-8m-16 22 23 5m-27 7 14 11M115 199l-12 7m13 6-14 13" stroke-width="4"/>
+<ellipse cx="242" cy="311" rx="133" ry="10.5" fill="#191816" stroke="none"/>
+<path d="M89 311H67m319 0h17" stroke-width="2.5"/>
+<!-- legs -->
+<path d="M242 218q4 26-58 50M271 216q32 16 64 48" stroke-width="25"/>
+<path d="M242 218q4 26-58 50M271 216q32 16 64 48" stroke="#24221e" stroke-width="17"/>
+<!-- rear high top -->
+<g transform="rotate(26 153 264)">
+<path fill="#ffcf32" d="M177 235q-14-10-25-3l-10 12q-29-3-28 15l4 34q1 10 16 9 33-3 39-18l17-26q4-9-13-23Z"/>
+<path fill="#fffdf6" d="M176 237q-10-9-18-4l-12 11 23 14q7 2 13-6l5-6Z"/>
+<path fill="#fffdf6" d="M144 273q19-1 25 13-8 11-28 12Z"/>
+<path fill="#fffef8" d="M132 244q-22-1-20 19l5 32q0 11 13 9l10-2-3-51q-1-9-5-7Z"/>
+<path d="m121 252 7 45m26-43 8 9m-13-1 7 7" stroke-width="2.5"/>
+</g>
+<!-- forward shoe -->
+<g transform="rotate(-21 343 268)">
+<path fill="#ffce2e" d="M299 258q-5 11-4 24l-2 10q-1 13 15 13h76q14-1 11-16-2-12-15-23l-23-16q-7-4-14-4l-18 3Z"/>
+<path fill="#fffdf9" d="M307 237q-8 2-12 9l-1 13q0 6 10 8 12 3 32-14 7-6 1-11l-10-6q-6 9-20 1Z"/>
+<path fill="#fffdf9" d="M347 296q1-25 29-29 13 3 18 22l-1 9Z"/>
+<path fill="#fffdf9" d="M294 286q1 6 12 6h74q12 0 14-6 6 5 4 12t-15 9l-78-1q-18 1-11-20Z"/>
+<path d="m346 255-10 9m19-4-9 10m-39 7h9" stroke-width="3"/>
+</g>
+<!-- sweatshirt -->
+<path fill="#ffcf31" d="M197 154q-9 36 7 70 36 21 90 3 15-12 14-60l-28-21Z"/>
+<path fill="#eaa022" stroke="none" d="M213 156v62l46 17q16-1 27-5-26-4-17-54Z"/>
+<path d="M221 215q39 18 76-2m-12 10 1 5" stroke-width="2.7"/>
+<!-- arm -->
+<path d="M298 179q47 34 82-32" stroke-width="24"/>
+<path fill="#ffce2b" d="M297 149q20 2 31 21-2 19-24 33l-20-12Z"/>
+<!-- peace sign -->
+<g transform="translate(371 140) rotate(14)">
+<path fill="#fffdf9" d="M-7 2C-27-12-29-35-16-44q-2-32 6-38C6-94 5-62 7-46c9-15 20-43 32-37 17 8-3 33-12 50C46-22 36 2 17 7Q3 13-7 2Z"/>
+<path d="M-18-41q6-7 17 6l6 10q1 8-10 7l-10-7M9-6Q5-17 20-23q-20 3-20-7 0-13 27-3m-36 14q-2 7 5 8" stroke-width="3"/>
+<path fill="#fffcf6" d="M-13-7q-11 0-9 10 0 5 13 11 20 9 31 1 6-5 0-11-16 5-35-11Z"/>
+</g>
+<!-- computer housing -->
+<g transform="rotate(-7 245 105)">
+<path fill="#e3d4b8" d="M170 42q0-21 22-21h105q17 0 26 9l23 22q6 7 6 24v76q0 16-17 21l-37 9-110-20Z"/>
+<path d="M307 39q4 6 4 19l-3 116 31-9q8-3 8-15V66q-12-10-40-27Z" fill="url(#dots)" stroke="none" opacity=".65"/>
+<path fill="#fff8df" d="M154 54q0-21 21-24l15-7q2-1 9-1h97q17-1 26 8l17 16-32 8Z"/>
+<path fill="#fff5dd" d="M150 59q0-25 23-25h111q24 0 24 24v104q0 20-21 20H171q-21 0-21-22Z"/>
+<path fill="#f1e3c5" stroke="none" d="M154 130q6 25 22 25h106q17-1 22-13v17q0 19-18 19H174q-19 0-20-17Z"/>
+<path fill="#24231f" d="M163 69q0-18 18-19 46-5 93 0 19 1 19 19v51q0 17-18 18-49 5-95 0-17-1-17-17Z"/>
+<path fill="#32322f" stroke="none" d="M168 112V73q0-18 18-19 50-3 91 0 9 1 11 8Z"/>
+<g stroke="none" fill="#fff9e9">
+<ellipse cx="200" cy="90" rx="7.1" ry="15"/>
+<ellipse cx="251" cy="90" rx="7.1" ry="15"/>
+</g>
+<path stroke="#fff9e9" d="M212 111q13 16 28 0" stroke-width="4.6"/>
+<path d="m181 108 13-1m62 1 13-1" stroke="#ff9775" stroke-width="6"/>
+<path d="M322 80v26m8-23v21m8-17v15M253 159h35" stroke-width="4.5"/>
+<circle cx="238" cy="159" r="4.3" fill="#ffbd2b" stroke-width="2.5"/>
+</g>
+<!-- blue handbook -->
+<g transform="rotate(12 200 193)">
+<path fill="#2e69ae" d="M149 153q-9 0-9 9v73q0 9 12 9l91-4v-92Z"/>
+<path fill="#fffbee" d="M157 140h79l7 13-4 7-88 3q-13-13 6-23Z"/>
+<path d="M153 150h78" stroke-width="2"/>
+<path fill="#72b4f9" d="m151 157 89-2q6 0 6 6v73q0 6-6 6l-90 2Z"/>
+<path d="m184 184-13 13 14 12m32-25 13 12-13 13m-21 5 10-36" stroke-width="5.3"/>
+<path d="M149 164v68" stroke-width="3"/>
+</g>
+<!-- hand holding book -->
+<path d="M149 154q-37 12-32 37" stroke-width="24"/>
+<path fill="#fffeff" d="M102 202q-3-9 5-15t24-5q10 2 9 10l-8 14-23 7Z"/>
+<path fill="#fffdfa" d="M109 203q1-13 27-14l17-9q15-6 17 5 1 5-8 13 14-7 18 3 2 5-6 12 10 9-4 16 1 11-14 12-24 3-39-11-12-9-8-27Z"/>
+<path d="m162 198-15 5m27 10-20 6m16 10-15 3m-19-43q8 2 8 8" stroke-width="2.9"/>
+</g></svg>
